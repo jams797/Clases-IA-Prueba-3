@@ -15,7 +15,7 @@ public partial class Sucursal
 
     public int? CiudadId { get; set; }
 
-    public virtual Ciudad? Ciudad { get; set; }
+    public virtual Ciudad? Ciudades { get; set; }
 
     public virtual ICollection<Venta> Venta { get; set; } = new List<Venta>();
 }

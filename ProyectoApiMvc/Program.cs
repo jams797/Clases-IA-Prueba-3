@@ -1,10 +1,40 @@
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
+using ProyectoApiMvc.Filters;
 using ProyectoApiMvc.Models.General;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+.ConfigureApiBehaviorOptions(options =>
+    {
+        options.InvalidModelStateResponseFactory = context =>
+        {
+            var errores = context.ModelState
+                .Where(x => x.Value!.Errors.Count > 0)
+                .Select(x => new
+                {
+                    Campo = x.Key,
+                    Mensajes = x.Value!.Errors
+                        .Select(e => e.ErrorMessage)
+                        .ToList()
+                }).ToList();
+
+            var response = new ResponseGeneralModel<object>(
+                false,
+                errores,
+                "Existen errores de validación",
+                null
+            );
+
+            return new BadRequestObjectResult(response);
+        };
+    });
+builder.Services.AddControllers(
+    options => options.Filters.Add<PruebaFilter>()
+);
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

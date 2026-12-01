@@ -1,6 +1,8 @@
 using ConexionDB.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using ProyectoApiMvc.Bll.City;
+using ProyectoApiMvc.Filters;
 using ProyectoApiMvc.Models.City;
 using ProyectoApiMvc.Models.General;
 
@@ -13,16 +15,24 @@ namespace ProyectoApiMvc.Controllers
         [HttpGet("GetCities", Name = "GetCities")]
         public ResponseGeneralModel<List<GetCitiesResponseModel>> GetCities()
         {
-            using(PruebaContext pruebaContext = new PruebaContext())
+            try
             {
-                return new ResponseGeneralModel<List<GetCitiesResponseModel>>(true, pruebaContext.Ciudades.Select(
-                    (x) => new GetCitiesResponseModel()
-                    {
-                        name = x.CiudadNombre,
-                        isActive = x.Estado == 1,
-                        dateCreate = x.FechaHoraReg
-                    }
-                ).ToList(), "", null);
+                return new CityBll().GetCities();
+            } catch (Exception ex)
+            {
+                return new ResponseGeneralModel<List<GetCitiesResponseModel>>(false, null, "Ocurrio un error", ex.Message.ToString());
+            }
+        }
+
+        [HttpGet("GetCitiesActive", Name = "GetCitiesActive")]
+        public ResponseGeneralModel<List<GetCitiesResponseModel>> GetCitiesActive()
+        {
+            try
+            {
+                return new CityBll().GetCities(true);
+            } catch (Exception ex)
+            {
+                return new ResponseGeneralModel<List<GetCitiesResponseModel>>(false, null, "Ocurrio un error", ex.Message.ToString());
             }
         }
 
@@ -41,71 +51,60 @@ namespace ProyectoApiMvc.Controllers
         [HttpPost("SaveCity", Name = "SaveCity")]
         public ResponseGeneralModel<string?> SaveCity(SaveCityRequestModel requestModel)
         {
-            using(PruebaContext pruebaContext = new PruebaContext())
+            try
             {
-                pruebaContext.Ciudades.Add(new Ciudad()
-                {
-                    CiudadNombre = requestModel.name,
-                    Estado = 1,
-                    FechaHoraReg = DateTime.Now
-                });
-                pruebaContext.SaveChanges();
-                
+                return new CityBll().SaveCity(requestModel);
+            } catch (Exception ex)
+            {
+                return new ResponseGeneralModel<string?>(false, null, "Ocurrio un error", ex.Message.ToString());
             }
-            return new ResponseGeneralModel<string?>(true, null, "Ciudad creada", null);
         }
 
         [HttpDelete("DeleteCity/{id}", Name = "DeleteCity")]
         public ResponseGeneralModel<string?> DeleteCity(int id)
         {
-            using(PruebaContext pruebaContext = new PruebaContext())
+            try
             {
-                Ciudad? cityFind = pruebaContext.Ciudades.FirstOrDefault((x) => x.CiudadId == id);
-                if(cityFind != null)
-                {
-                    pruebaContext.Ciudades.Remove(cityFind);
-                    pruebaContext.SaveChanges();
-                    return new ResponseGeneralModel<string?>(true, null, "Ciudad eliminada", null);
-                } else
-                {
-                    return new ResponseGeneralModel<string?>(false, null, "Ciudad no encontrada", null);
-                }
+                return new CityBll().DeleteCities(new List<int>(){ id });
+            } catch (Exception ex)
+            {
+                return new ResponseGeneralModel<string?>(false, null, "Ocurrio un error", ex.Message.ToString());
+            }
+        }
+
+        [HttpDelete("DeleteCities", Name = "DeleteCities")]
+        public ResponseGeneralModel<string?> DeleteCities(List<int> ids)
+        {
+            try
+            {
+                return new CityBll().DeleteCities(ids);
+            } catch (Exception ex)
+            {
+                return new ResponseGeneralModel<string?>(false, null, "Ocurrio un error", ex.Message.ToString());
             }
         }
 
         [HttpPut("UpdateNameCity/{id}", Name = "UpdateNameCity")]
         public ResponseGeneralModel<string?> UpdateNameCity(int id, UpdateNameCityRequestModel requestModel)
         {
-            using(PruebaContext pruebaContext = new PruebaContext())
+            try
             {
-                Ciudad? cityFind = pruebaContext.Ciudades.FirstOrDefault((x) => x.CiudadId == id);
-                if(cityFind != null)
-                {
-                    cityFind.CiudadNombre = requestModel.name;
-                    pruebaContext.SaveChanges();
-                    return new ResponseGeneralModel<string?>(true, null, "Ciudad actualizada", null);
-                } else
-                {
-                    return new ResponseGeneralModel<string?>(false, null, "Ciudad no encontrada", null);
-                }
+                return new CityBll().UpdateNameCity(id, requestModel.name);
+            } catch (Exception ex)
+            {
+                return new ResponseGeneralModel<string?>(false, null, "Ocurrio un error", ex.Message.ToString());
             }
         }
 
         [HttpPut("ChangeStatusCity/{id}", Name = "ChangeStatusCity")]
         public ResponseGeneralModel<string?> ChangeStatusCity(int id)
         {
-            using(PruebaContext pruebaContext = new PruebaContext())
+            try
             {
-                Ciudad? cityFind = pruebaContext.Ciudades.FirstOrDefault((x) => x.CiudadId == id);
-                if(cityFind != null)
-                {
-                    cityFind.Estado = cityFind.Estado == 1 ? 0 : 1;
-                    pruebaContext.SaveChanges();
-                    return new ResponseGeneralModel<string?>(true, null, "Ciudad actualizada el estado", null);
-                } else
-                {
-                    return new ResponseGeneralModel<string?>(false, null, "Ciudad no encontrada", null);
-                }
+                return new CityBll().ChangeStatusCity(id);
+            } catch (Exception ex)
+            {
+                return new ResponseGeneralModel<string?>(false, null, "Ocurrio un error", ex.Message.ToString());
             }
         }
     }

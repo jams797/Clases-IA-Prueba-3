@@ -27,7 +27,9 @@ public partial class PruebaContext : DbContext
 
     public virtual DbSet<Producto> Productos { get; set; }
 
-    public virtual DbSet<Sucursal> Sucursales { get; set; }
+    public virtual DbSet<Sucursal> Sucursals { get; set; }
+
+    public virtual DbSet<Usuario> Usuarios { get; set; }
 
     public virtual DbSet<Venta> Ventas { get; set; }
 
@@ -170,9 +172,31 @@ public partial class PruebaContext : DbContext
                 .HasMaxLength(200)
                 .HasColumnName("sucursal_nombre");
 
-            entity.HasOne(d => d.Ciudad).WithMany(p => p.Sucursals)
+            entity.HasOne(d => d.Ciudades).WithMany(p => p.Sucursals)
                 .HasForeignKey(d => d.CiudadId)
                 .HasConstraintName("fk_ciudad_sucursal");
+        });
+
+        modelBuilder.Entity<Usuario>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("usuarios_pkey");
+
+            entity.ToTable("usuarios");
+
+            entity.HasIndex(e => e.Username, "usuarios_username_key").IsUnique();
+
+            entity.Property(e => e.Id)
+                .UseIdentityAlwaysColumn()
+                .HasColumnName("id");
+            entity.Property(e => e.Nombre)
+                .HasMaxLength(150)
+                .HasColumnName("nombre");
+            entity.Property(e => e.Password)
+                .HasMaxLength(255)
+                .HasColumnName("password");
+            entity.Property(e => e.Username)
+                .HasMaxLength(50)
+                .HasColumnName("username");
         });
 
         modelBuilder.Entity<Venta>(entity =>
