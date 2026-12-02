@@ -1,5 +1,6 @@
 using System;
 using ConexionDB.Models;
+using ProyectoApiMvc.Helpers;
 using ProyectoApiMvc.Models.General;
 using ProyectoApiMvc.Models.User;
 
@@ -11,11 +12,13 @@ public class UserBll
     {
         using (PruebaContext conexion = new PruebaContext())
         {
+            var aes = new AesEncryptionService("qatVAOdajyaKkOpt6CQnm6AW+fABsPQ6L1zBaWzBtl0=");
+            string passwordEncrypt = aes.Encrypt(requestParams.password);
             conexion.Usuarios.Add(new ConexionDB.Models.Usuario()
             {
                 Username = requestParams.userName,
                 Nombre = requestParams.name,
-                Password = requestParams.password
+                Password = passwordEncrypt
             });
             conexion.SaveChanges();
         }

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
 using ProyectoApiMvc.BD;
+using ProyectoApiMvc.Helpers;
 using ProyectoApiMvc.Models.DB;
 using ProyectoApiMvc.Models.General;
 using ProyectoApiMvc.Models.Persons;
@@ -117,10 +118,45 @@ public class WeatherForecastController : ControllerBase
     
     // [HttpGet("api/ServicioPrueba", Name = "ServicioPrueba")]
     [HttpGet("ServicioPrueba", Name = "ServicioPrueba")]
-    public string ServicioPrueba()
+    public object ServicioPrueba(string texto, string textoEncryptado)
     {
         // Implementation for getting persons
-        return "Servicio de prueba";
+        /*string hash1 = HashService.Sha256(texto);
+        string hash2 = HashService.HashPassword(texto);
+        string hash3 = HashService.HashPassword(texto2);
+        bool comparativo = HashService.VerifyPassword(texto2, hash2);
+        return new
+        {
+            hash1 = hash1,
+            hash2 = hash2,
+            hash3 = hash3,
+            coinciden = comparativo
+        };*/
+
+        /*string key = AesEncryptionService.GenerateKey();
+        var aes = new AesEncryptionService(key);*/
+        var aes = new AesEncryptionService("qatVAOdajyaKkOpt6CQnm6AW+fABsPQ6L1zBaWzBtl0=");
+
+        string cifrado = aes.Encrypt(texto);
+        string original = aes.Decrypt(cifrado);
+        string? errorDec = null;
+        string desencriptado = "";
+        try{
+            desencriptado = aes.Decrypt(textoEncryptado);
+        } catch (Exception ex)
+        {
+            errorDec = ex.Message.ToString();
+        }
+
+        return new
+        {
+            // key = key,
+            cifrado = cifrado,
+            original = original,
+            desencriptado = desencriptado,
+            errorDec = errorDec
+        };
+
     }
 
     [HttpGet("GetPersonsTmp", Name = "GetPersonsTmp")]
