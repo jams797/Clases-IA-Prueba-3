@@ -135,3 +135,10 @@
 /Users/viamatica.apps.01/Projects/Clase3/ProyectoApiMvc/bin/Debug/net8.0/zh-Hans/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 /Users/viamatica.apps.01/Projects/Clase3/ProyectoApiMvc/bin/Debug/net8.0/zh-Hant/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 /Users/viamatica.apps.01/Projects/Clase3/ProyectoApiMvc/bin/Debug/net8.0/runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll
+/Users/viamatica.apps.01/Projects/Clase3/ProyectoApiMvc/bin/Debug/net8.0/Microsoft.Bcl.Cryptography.dll
+/Users/viamatica.apps.01/Projects/Clase3/ProyectoApiMvc/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+/Users/viamatica.apps.01/Projects/Clase3/ProyectoApiMvc/bin/Debug/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/Users/viamatica.apps.01/Projects/Clase3/ProyectoApiMvc/bin/Debug/net8.0/Microsoft.IdentityModel.Logging.dll
+/Users/viamatica.apps.01/Projects/Clase3/ProyectoApiMvc/bin/Debug/net8.0/Microsoft.IdentityModel.Tokens.dll
+/Users/viamatica.apps.01/Projects/Clase3/ProyectoApiMvc/bin/Debug/net8.0/System.Formats.Asn1.dll
+/Users/viamatica.apps.01/Projects/Clase3/ProyectoApiMvc/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll

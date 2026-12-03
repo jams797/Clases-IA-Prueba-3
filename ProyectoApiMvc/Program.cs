@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using ProyectoApiMvc.Bll.User;
 using ProyectoApiMvc.Filters;
 using ProyectoApiMvc.Models.General;
 
@@ -41,6 +42,10 @@ builder.Services.AddSwaggerGen();
 
 // Seccion de Factory
 builder.Services.AddScoped<IResponseGeneralFactory, ResponseGeneralFactory>();
+builder.Services.AddScoped<IUserBll, UserBll>();
+
+
+builder.Services.AddHttpContextAccessor();
 
 var app = builder.Build();
 
