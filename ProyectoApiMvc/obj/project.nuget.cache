@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "QpOtBprK+Gg=",
+  "dgSpecHash": "emQHcIh0P84=",
   "success": true,
   "projectFilePath": "/Users/viamatica.apps.01/Projects/Clase3/ProyectoApiMvc/ProyectoApiMvc.csproj",
   "expectedPackageFiles": [
@@ -37,6 +37,7 @@
     "/Users/viamatica.apps.01/.nuget/packages/microsoft.identitymodel.tokens/8.25.0/microsoft.identitymodel.tokens.8.25.0.nupkg.sha512",
     "/Users/viamatica.apps.01/.nuget/packages/microsoft.openapi/1.6.14/microsoft.openapi.1.6.14.nupkg.sha512",
     "/Users/viamatica.apps.01/.nuget/packages/mono.texttemplating/3.0.0/mono.texttemplating.3.0.0.nupkg.sha512",
+    "/Users/viamatica.apps.01/.nuget/packages/newtonsoft.json/13.0.4/newtonsoft.json.13.0.4.nupkg.sha512",
     "/Users/viamatica.apps.01/.nuget/packages/npgsql/9.0.3/npgsql.9.0.3.nupkg.sha512",
     "/Users/viamatica.apps.01/.nuget/packages/npgsql.entityframeworkcore.postgresql/9.0.4/npgsql.entityframeworkcore.postgresql.9.0.4.nupkg.sha512",
     "/Users/viamatica.apps.01/.nuget/packages/swashbuckle.aspnetcore/6.6.2/swashbuckle.aspnetcore.6.6.2.nupkg.sha512",
@@ -59,7 +60,10 @@
     "/Users/viamatica.apps.01/.nuget/packages/system.runtime.compilerservices.unsafe/6.0.0/system.runtime.compilerservices.unsafe.6.0.0.nupkg.sha512",
     "/Users/viamatica.apps.01/.nuget/packages/system.text.encodings.web/9.0.23/system.text.encodings.web.9.0.23.nupkg.sha512",
     "/Users/viamatica.apps.01/.nuget/packages/system.text.json/9.0.23/system.text.json.9.0.23.nupkg.sha512",
-    "/Users/viamatica.apps.01/.nuget/packages/system.threading.channels/7.0.0/system.threading.channels.7.0.0.nupkg.sha512"
+    "/Users/viamatica.apps.01/.nuget/packages/system.threading.channels/7.0.0/system.threading.channels.7.0.0.nupkg.sha512",
+    "/Users/viamatica.apps.01/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.34/microsoft.aspnetcore.app.ref.8.0.34.nupkg.sha512",
+    "/Users/viamatica.apps.01/.nuget/packages/microsoft.netcore.app.host.osx-arm64/8.0.34/microsoft.netcore.app.host.osx-arm64.8.0.34.nupkg.sha512",
+    "/Users/viamatica.apps.01/.nuget/packages/microsoft.netcore.app.ref/8.0.34/microsoft.netcore.app.ref.8.0.34.nupkg.sha512"
   ],
   "logs": []
 }

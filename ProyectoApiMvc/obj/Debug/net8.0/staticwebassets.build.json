@@ -1,11 +1,1 @@
-{
-  "Version": 1,
-  "Hash": "KlFumsi68InhodNmyI32nzgU4aunlJfJfertvJPveBc=",
-  "Source": "ProyectoApiMvc",
-  "BasePath": "_content/ProyectoApiMvc",
-  "Mode": "Default",
-  "ManifestType": "Build",
-  "ReferencedProjectsConfiguration": [],
-  "DiscoveryPatterns": [],
-  "Assets": []
-}
+{"Version":1,"Hash":"9vay/Otm7gUMKDDem4SoAi2qxs5zVbkG6t+N3JdlFxY=","Source":"ProyectoApiMvc","BasePath":"/","Mode":"Root","ManifestType":"Build","ReferencedProjectsConfiguration":[],"DiscoveryPatterns":[],"Assets":[],"Endpoints":[]}

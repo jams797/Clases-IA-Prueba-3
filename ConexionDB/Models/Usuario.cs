@@ -12,4 +12,10 @@ public partial class Usuario
     public string Password { get; set; } = null!;
 
     public string Nombre { get; set; } = null!;
+
+    public string? Codigo { get; set; }
+
+    public DateTime? Fechacodigovalida { get; set; }
+
+    public string? Correo { get; set; }
 }

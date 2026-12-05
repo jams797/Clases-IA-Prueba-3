@@ -81,4 +81,51 @@ public class UserBll : IUserBll
         }
         return new ResponseGeneralModel<string?>(true, nameUser, "Usuario valido", null);
     }
+
+
+    public ResponseGeneralModel<string?> SendResetPasswordUser(string userName)
+    {
+        using (PruebaContext conexion = new PruebaContext())
+        {
+            Usuario? user = conexion.Usuarios.FirstOrDefault(u => u.Username == userName);
+            if(user != null)
+            {
+                string numberRandom = new Random().Next(100000, 999999).ToString();
+
+                user.Codigo = numberRandom;
+                conexion.SaveChanges();
+
+                // asynctask to send email
+                Task.Run(() =>
+                {
+                    bool mailSent = MethodsHelper.SendMail(user.Correo, "Restablecer contraseña", $"<h1>Hola {user.Nombre}</h1><p>Tu código para restablecer la contraseña es: <strong>{numberRandom}</strong></p>");
+                });
+
+            }
+
+            return new ResponseGeneralModel<string?>(true, null, "Se ha enviado un correo electrónico con instrucciones para restablecer la contraseña.", null);
+        }
+    }
+
+    public ResponseGeneralModel<string?> ResetPasswordUser(string userName, string code, string newPassword)
+    {
+        using (PruebaContext conexion = new PruebaContext())
+        {
+            Usuario? user = conexion.Usuarios.FirstOrDefault(u => u.Username == userName && u.Codigo == code);
+            if(user != null)
+            {
+                var aes = new AesEncryptionService("qatVAOdajyaKkOpt6CQnm6AW+fABsPQ6L1zBaWzBtl0=");
+                string passwordEncrypt = aes.Encrypt(newPassword);
+                user.Password = passwordEncrypt;
+                user.Codigo = null;
+                conexion.SaveChanges();
+
+                return new ResponseGeneralModel<string?>(true, null, "Contraseña restablecida correctamente", null);
+            }
+            else
+            {
+                return new ResponseGeneralModel<string?>(false, null, "Código incorrecto u ocurrio un error", null);
+            }
+        }
+    }
 }

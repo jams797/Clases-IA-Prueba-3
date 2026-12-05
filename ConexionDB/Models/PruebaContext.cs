@@ -172,7 +172,7 @@ public partial class PruebaContext : DbContext
                 .HasMaxLength(200)
                 .HasColumnName("sucursal_nombre");
 
-            entity.HasOne(d => d.Ciudades).WithMany(p => p.Sucursals)
+            entity.HasOne(d => d.Ciudad).WithMany(p => p.Sucursals)
                 .HasForeignKey(d => d.CiudadId)
                 .HasConstraintName("fk_ciudad_sucursal");
         });
@@ -188,6 +188,15 @@ public partial class PruebaContext : DbContext
             entity.Property(e => e.Id)
                 .UseIdentityAlwaysColumn()
                 .HasColumnName("id");
+            entity.Property(e => e.Codigo)
+                .HasColumnType("character varying")
+                .HasColumnName("codigo");
+            entity.Property(e => e.Correo)
+                .HasColumnType("character varying")
+                .HasColumnName("correo");
+            entity.Property(e => e.Fechacodigovalida)
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("fechacodigovalida");
             entity.Property(e => e.Nombre)
                 .HasMaxLength(150)
                 .HasColumnName("nombre");

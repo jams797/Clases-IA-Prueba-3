@@ -16,11 +16,6 @@
 /Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/ProyectoWebMvc.sourcelink.json
 /Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/staticwebassets.build.json
 /Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/staticwebassets.development.json
-/Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/staticwebassets/msbuild.ProyectoWebMvc.Microsoft.AspNetCore.StaticWebAssets.props
-/Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/staticwebassets/msbuild.build.ProyectoWebMvc.props
-/Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.ProyectoWebMvc.props
-/Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.ProyectoWebMvc.props
-/Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/staticwebassets.pack.json
 /Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/scopedcss/Views/Shared/_Layout.cshtml.rz.scp.css
 /Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/scopedcss/bundle/ProyectoWebMvc.styles.css
 /Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/scopedcss/projectbundle/ProyectoWebMvc.bundle.scp.css
@@ -33,3 +28,11 @@
 /Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/bin/Debug/net8.0/Library.pdb
 /Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/ProyectoWebMvc.csproj.AssemblyReference.cache
 /Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/Proyecto.8E7BA739.Up2Date
+/Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/bin/Debug/net8.0/ProyectoWebMvc.staticwebassets.endpoints.json
+/Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/rpswa.dswa.cache.json
+/Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/rjimswa.dswa.cache.json
+/Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/rjsmrazor.dswa.cache.json
+/Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/rjsmcshtml.dswa.cache.json
+/Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/staticwebassets.build.json.cache
+/Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/staticwebassets.build.endpoints.json
+/Users/viamatica.apps.01/Projects/Clase3/ProyectoWebMvc/obj/Debug/net8.0/swae.build.ex.cache

@@ -24,6 +24,7 @@
         },
         "frameworks": {
           "net7.0": {
+            "framework": "net7.0",
             "targetAlias": "net7.0",
             "projectReferences": {
               "/Users/viamatica.apps.01/Projects/Clase3/Library/Library.csproj": {
@@ -41,10 +42,12 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net7.0": {
+          "framework": "net7.0",
           "targetAlias": "net7.0",
           "imports": [
             "net461",
@@ -76,7 +79,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/Users/viamatica.apps.01/.dotnet/sdk/8.0.422/RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/Users/viamatica.apps.01/Library/Application Support/dotnetup/dotnet/sdk/10.0.404/RuntimeIdentifierGraph.json"
         }
       }
     },
@@ -100,6 +103,7 @@
         },
         "frameworks": {
           "netstandard2.1": {
+            "framework": "netstandard2.1",
             "targetAlias": "netstandard2.1",
             "projectReferences": {}
           }
@@ -113,10 +117,12 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "netstandard2.1": {
+          "framework": "netstandard2.1",
           "targetAlias": "netstandard2.1",
           "imports": [
             "net461",
@@ -129,12 +135,18 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "NETStandard.Library.Ref",
+              "version": "[2.1.0, 2.1.0]"
+            }
+          ],
           "frameworkReferences": {
             "NETStandard.Library": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/Users/viamatica.apps.01/.dotnet/sdk/8.0.422/RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/Users/viamatica.apps.01/Library/Application Support/dotnetup/dotnet/sdk/10.0.404/RuntimeIdentifierGraph.json"
         }
       }
     }

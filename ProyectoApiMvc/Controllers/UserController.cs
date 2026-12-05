@@ -66,5 +66,30 @@ namespace ProyectoApiMvc.Controllers
                 return new ResponseGeneralModel<string?>(false, null, "Ocurrio un error", ex.Message.ToString());
             }
         }
+
+        
+        [HttpPost("SendResetPasswordUser", Name = "SendResetPasswordUser")]
+        public ResponseGeneralModel<string?> SendResetPasswordUser(SendResetPasswordUserRequestModel requestParams)
+        {
+            try
+            {
+                return _userBll.SendResetPasswordUser(requestParams.userName);
+            } catch (Exception ex)
+            {
+                return new ResponseGeneralModel<string?>(false, null, "Ocurrio un error", ex.Message.ToString());
+            }
+        }
+
+        [HttpPost("ResetPasswordUser", Name = "ResetPasswordUser")]
+        public ResponseGeneralModel<string?> ResetPasswordUser(ResetPasswordUserRequestModel requestParams)
+        {
+            try
+            {
+                return _userBll.ResetPasswordUser(requestParams.userName, requestParams.code, requestParams.newPassword);
+            } catch (Exception ex)
+            {
+                return new ResponseGeneralModel<string?>(false, null, "Ocurrio un error", ex.Message.ToString());
+            }
+        }
     }
 }

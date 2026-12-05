@@ -16,4 +16,8 @@ public interface IUserBll
     public ResponseGeneralModel<string?> GetDataUser(string token);
 
     public ResponseGeneralModel<string?> GetUserName(string token);
+
+    public ResponseGeneralModel<string?> SendResetPasswordUser(string userName);
+
+    public ResponseGeneralModel<string?> ResetPasswordUser(string userName, string code, string newPassword);
 }

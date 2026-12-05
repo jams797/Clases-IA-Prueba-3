@@ -1,3 +1,4 @@
+using System.Net.Mail;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
 using ProyectoApiMvc.BD;
@@ -263,4 +264,52 @@ public class WeatherForecastController : ControllerBase
     //         this.cantidadCaracteres = nombre.Length;
     //     }
     // }
+
+    [HttpGet("PruebaSmtp", Name = "PruebaSmtp")]
+    public ResponseGeneralModel<dynamic> PruebaSmtp()
+    {
+        // Envio correo net core 8
+        try{
+            SmtpClient client = new SmtpClient(
+                /*_configuration["Smtp:Host"],
+                int.Parse(_configuration["Smtp:Port"])*/
+                // "in-v3.mailjet.com",
+                // 588
+                "smtp.hostinger.com",
+                587
+            );
+            client.Timeout = 20000;
+            client.EnableSsl = true;
+            client.Credentials = new System.Net.NetworkCredential(
+                // "5433ad56caac4c0e883ca34e1eb6ba29",
+                // "e77f7065e62b55dfc3b089fa097bc721"
+                "testmail@jams797.com",
+                "Clase-12345678"
+            );
+
+            MailMessage mailMessage = new MailMessage();
+            mailMessage.From = new MailAddress("testmail@jams797.com");
+            mailMessage.To.Add("jmoran@viamatica.com"); // To - CC - Bcc
+            mailMessage.Subject = "Prueba de correo";
+            mailMessage.Body = @"<h1>Hola</h1><img src=""https://r-charts.com/es/miscelanea/procesamiento-imagenes-magick_files/figure-html/importar-imagen-r.png"" />dasdasdasdasdas";
+            mailMessage.IsBodyHtml = true;
+
+            client.Send(mailMessage);
+
+            return _responseGeneralFactory.Create<object>(
+                true,
+                "Correo enviado correctamente",
+                "Correo enviado correctamente",
+                null
+            );
+        }catch(Exception ex)
+        {
+            return _responseGeneralFactory.Create<dynamic>(
+                false,
+                ex.StackTrace,
+                "Ocurrio un error al enviar el correo",
+                ex.Message + " - " + ex.InnerException?.Message
+            );
+        }
+    }
 }
