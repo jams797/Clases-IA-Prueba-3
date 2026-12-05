@@ -93,6 +93,7 @@ public class UserBll : IUserBll
                 string numberRandom = new Random().Next(100000, 999999).ToString();
 
                 user.Codigo = numberRandom;
+                user.Fechacodigovalida = DateTime.Now.AddMinutes(2);
                 conexion.SaveChanges();
 
                 // asynctask to send email
@@ -111,13 +112,14 @@ public class UserBll : IUserBll
     {
         using (PruebaContext conexion = new PruebaContext())
         {
-            Usuario? user = conexion.Usuarios.FirstOrDefault(u => u.Username == userName && u.Codigo == code);
+            Usuario? user = conexion.Usuarios.FirstOrDefault(u => u.Username == userName && u.Codigo == code && u.Fechacodigovalida >= DateTime.Now);
             if(user != null)
             {
                 var aes = new AesEncryptionService("qatVAOdajyaKkOpt6CQnm6AW+fABsPQ6L1zBaWzBtl0=");
                 string passwordEncrypt = aes.Encrypt(newPassword);
                 user.Password = passwordEncrypt;
                 user.Codigo = null;
+                user.Fechacodigovalida = null;
                 conexion.SaveChanges();
 
                 return new ResponseGeneralModel<string?>(true, null, "Contraseña restablecida correctamente", null);
