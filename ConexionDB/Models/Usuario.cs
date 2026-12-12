@@ -18,4 +18,6 @@ public partial class Usuario
     public DateTime? Fechacodigovalida { get; set; }
 
     public string? Correo { get; set; }
+
+    public virtual ICollection<HistorialPassword> HistorialPasswords { get; set; } = new List<HistorialPassword>();
 }

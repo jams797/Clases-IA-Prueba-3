@@ -29,6 +29,8 @@ public partial class PruebaContext : DbContext
 
     public virtual DbSet<Sucursal> Sucursals { get; set; }
 
+    public virtual DbSet<HistorialPassword> HistorialPasswords { get; set; }
+
     public virtual DbSet<Usuario> Usuarios { get; set; }
 
     public virtual DbSet<Venta> Ventas { get; set; }
@@ -175,6 +177,31 @@ public partial class PruebaContext : DbContext
             entity.HasOne(d => d.Ciudad).WithMany(p => p.Sucursals)
                 .HasForeignKey(d => d.CiudadId)
                 .HasConstraintName("fk_ciudad_sucursal");
+        });
+
+        modelBuilder.Entity<HistorialPassword>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("historial_password_pkey");
+
+            entity.ToTable("historial_password");
+
+            entity.HasIndex(e => new { e.UsuarioId, e.Fecha }, "historial_password_usuario_fecha_idx");
+
+            entity.Property(e => e.Id)
+                .UseIdentityAlwaysColumn()
+                .HasColumnName("id");
+            entity.Property(e => e.Fecha)
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("fecha");
+            entity.Property(e => e.Password)
+                .HasMaxLength(255)
+                .HasColumnName("password");
+            entity.Property(e => e.UsuarioId).HasColumnName("usuario_id");
+
+            entity.HasOne(d => d.Usuario).WithMany(p => p.HistorialPasswords)
+                .HasForeignKey(d => d.UsuarioId)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("historial_password_usuario_fk");
         });
 
         modelBuilder.Entity<Usuario>(entity =>

@@ -21,12 +21,14 @@ public class UserBll : IUserBll
         {
             var aes = new AesEncryptionService("qatVAOdajyaKkOpt6CQnm6AW+fABsPQ6L1zBaWzBtl0=");
             string passwordEncrypt = aes.Encrypt(requestParams.password);
-            conexion.Usuarios.Add(new ConexionDB.Models.Usuario()
+            var nuevo = new ConexionDB.Models.Usuario()
             {
                 Username = requestParams.userName,
                 Nombre = requestParams.name,
                 Password = passwordEncrypt
-            });
+            };
+            nuevo.HistorialPasswords.Add(new HistorialPassword { Password = passwordEncrypt, Fecha = DateTime.Now });
+            conexion.Usuarios.Add(nuevo);
             conexion.SaveChanges();
         }
         return new ResponseGeneralModel<string?>(true, null, "Usuario creado correctamente", null);
@@ -116,8 +118,33 @@ public class UserBll : IUserBll
             if(user != null)
             {
                 var aes = new AesEncryptionService("qatVAOdajyaKkOpt6CQnm6AW+fABsPQ6L1zBaWzBtl0=");
+
+                // Ultimas 3 contraseñas usadas (incluye la actual)
+                var historial = conexion.HistorialPasswords
+                    .Where(h => h.UsuarioId == user.Id)
+                    .OrderByDescending(h => h.Fecha).ThenByDescending(h => h.Id)
+                    .ToList();
+
+                var recientes = historial.Take(3).Select(h => h.Password).Append(user.Password).Distinct();
+                if (recientes.Any(p => aes.Decrypt(p) == newPassword))
+                {
+                    return new ResponseGeneralModel<string?>(false, null, "La nueva contraseña no puede ser igual a una de tus últimas 3 contraseñas", null);
+                }
+
+                // Si la contraseña actual aun no esta en el historial (usuarios antiguos), se agrega
+                bool actualEnHistorial = historial.Any(h => h.Password == user.Password);
+                if (!actualEnHistorial)
+                {
+                    conexion.HistorialPasswords.Add(new HistorialPassword { UsuarioId = user.Id, Password = user.Password, Fecha = DateTime.Now.AddSeconds(-1) });
+                }
+
                 string passwordEncrypt = aes.Encrypt(newPassword);
                 user.Password = passwordEncrypt;
+                conexion.HistorialPasswords.Add(new HistorialPassword { UsuarioId = user.Id, Password = passwordEncrypt, Fecha = DateTime.Now });
+
+                // Conservar solo las ultimas 3 (la nueva + las 2 mas recientes anteriores)
+                int conservar = actualEnHistorial ? 2 : 1;
+                conexion.HistorialPasswords.RemoveRange(historial.Skip(conservar));
                 user.Codigo = null;
                 user.Fechacodigovalida = null;
                 conexion.SaveChanges();

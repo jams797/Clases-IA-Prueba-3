@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProyectoWebMvc")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2d34beb3896c799831aa826902cdc7f82b05ed86")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+12e283adf880e74224899439fed7a78dfc45cc4b")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProyectoWebMvc")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProyectoWebMvc")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
