@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProyectoApiMvc")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+12e283adf880e74224899439fed7a78dfc45cc4b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d53aee3ef0b8085a841809172576d2e91bed8b6e")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProyectoApiMvc")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProyectoApiMvc")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

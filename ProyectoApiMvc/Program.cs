@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using ProyectoApiMvc.Bll.User;
+using ProyectoApiMvc.Bll.Sale;
+using ProyectoApiMvc.Services;
 using ProyectoApiMvc.Filters;
 using ProyectoApiMvc.Models.General;
 
@@ -43,6 +45,14 @@ builder.Services.AddSwaggerGen();
 // Seccion de Factory
 builder.Services.AddScoped<IResponseGeneralFactory, ResponseGeneralFactory>();
 builder.Services.AddScoped<IUserBll, UserBll>();
+builder.Services.AddScoped<ISaleBll, SaleBll>();
+builder.Services.AddSingleton<IInvoicePdfClient, InvoicePdfClient>();
+builder.Services.AddHttpClient("InvoicePdf", client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["InvoicePdfService:BaseUrl"]!);
+    client.DefaultRequestHeaders.Add("X-Api-Key", builder.Configuration["InvoicePdfService:ApiKey"]);
+    client.Timeout = TimeSpan.FromSeconds(30);
+});
 
 
 builder.Services.AddHttpContextAccessor();
